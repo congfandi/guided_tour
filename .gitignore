@@ -29,3 +29,7 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 /build/
 /coverage/
+
+# Internal design notes from the app this package was extracted out of —
+# kept locally, not tracked or published.
+/PRD.md
