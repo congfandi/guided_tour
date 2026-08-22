@@ -203,4 +203,84 @@ void main() {
 
     expect(find.byKey(anchors[0]), findsOneWidget);
   });
+
+  test('GuidedTourLabels.standard has English chrome and a "N/M" counter', () {
+    const labels = GuidedTourLabels.standard();
+    expect(labels.next, 'Next');
+    expect(labels.back, 'Back');
+    expect(labels.skip, 'Skip');
+    expect(labels.done, 'Done');
+    expect(labels.counter(1, 3), '1/3');
+  });
+
+  testWidgets('GuidedTour() defaults to GuidedTourLabels.standard', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GuidedTour(
+            steps: const [GuidedTourStep(title: 'Only step', body: 'Body.')],
+            onClose: ({required completed}) {},
+            reduceMotion: true,
+          ),
+        ),
+      ),
+    );
+    await _pump(tester);
+
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.text('1/1'), findsOneWidget);
+  });
+
+  testWidgets('GuidedTour.show inserts into the overlay with no Stack needed', (
+    tester,
+  ) async {
+    var closeResults = <bool>[];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => GuidedTour.show(
+                context: context,
+                steps: const [
+                  GuidedTourStep(title: 'One', body: 'First.'),
+                  GuidedTourStep(title: 'Two', body: 'Second.'),
+                ],
+                reduceMotion: true,
+                onClose: ({required completed}) => closeResults.add(completed),
+              ),
+              child: const Text('Start tour'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // Nothing shown yet — show() hasn't been called.
+    expect(find.text('One'), findsNothing);
+
+    await tester.tap(find.text('Start tour'));
+    await _pump(tester);
+
+    expect(find.text('One'), findsOneWidget);
+    expect(
+      find.text('1/2'),
+      findsOneWidget,
+    ); // GuidedTourLabels.standard's counter
+
+    await tester.tap(find.text('Next'));
+    await _pump(tester);
+    expect(find.text('Two'), findsOneWidget);
+
+    await tester.tap(find.text('Done'));
+    await _pump(tester);
+
+    // The overlay entry removed itself — nothing left to find.
+    expect(find.text('Two'), findsNothing);
+    expect(closeResults, [true]);
+  });
 }

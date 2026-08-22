@@ -60,8 +60,10 @@ class GuidedTour extends StatefulWidget {
   /// The route through the screen. See [GuidedTourStep].
   final List<GuidedTourStep> steps;
 
-  /// The tour's own chrome strings — Next/Back/Skip/Done and the counter —
-  /// supplied by the caller so the package carries no copy of its own.
+  /// The tour's own chrome strings — Next/Back/Skip/Done and the counter.
+  /// Defaults to [GuidedTourLabels.standard] (English); pass your own for
+  /// any other language, since the package carries no copy beyond that
+  /// one default.
   final GuidedTourLabels labels;
 
   /// Called once, when the tour leaves the screen. `completed` distinguishes
@@ -82,11 +84,55 @@ class GuidedTour extends StatefulWidget {
   const GuidedTour({
     super.key,
     required this.steps,
-    required this.labels,
     required this.onClose,
+    this.labels = const GuidedTourLabels.standard(),
     this.style = const GuidedTourStyle(),
     this.reduceMotion,
   });
+
+  /// The quick way to run a tour: no [Stack], no "is it showing" state of
+  /// your own to track. This inserts [steps] into the nearest [Overlay] and
+  /// removes itself again when the tour closes — call it from wherever
+  /// you'd otherwise flip a `showTour` flag to true:
+  ///
+  /// ```dart
+  /// onPressed: () => GuidedTour.show(context: context, steps: mySteps),
+  /// ```
+  ///
+  /// [labels] defaults to [GuidedTourLabels.standard], so the smallest
+  /// possible tour is just a list of [GuidedTourStep]s — a target key, a
+  /// title, and a body each.
+  ///
+  /// By default the tour is inserted into the *root* overlay, so it is
+  /// drawn above everything currently on screen, dialogs and nested routes
+  /// included — matching [GuidedTour]'s own "above everything it
+  /// describes" rule. Pass `rootOverlay: false` to confine it to the
+  /// nearest enclosing [Overlay] instead.
+  static void show({
+    required BuildContext context,
+    required List<GuidedTourStep> steps,
+    GuidedTourLabels labels = const GuidedTourLabels.standard(),
+    GuidedTourStyle style = const GuidedTourStyle(),
+    bool? reduceMotion,
+    bool rootOverlay = true,
+    void Function({required bool completed})? onClose,
+  }) {
+    final overlay = Overlay.of(context, rootOverlay: rootOverlay);
+    late final OverlayEntry entry;
+    entry = OverlayEntry(
+      builder: (_) => GuidedTour(
+        steps: steps,
+        labels: labels,
+        style: style,
+        reduceMotion: reduceMotion,
+        onClose: ({required completed}) {
+          entry.remove();
+          onClose?.call(completed: completed);
+        },
+      ),
+    );
+    overlay.insert(entry);
+  }
 
   @override
   State<GuidedTour> createState() => _GuidedTourState();

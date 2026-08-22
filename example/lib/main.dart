@@ -98,6 +98,16 @@ class _HomeScreenState extends State<HomeScreen> {
           HomeAnchor.header,
           const Text('guided_tutor example'),
         ),
+        actions: [
+          // The lite path: no Stack, no showTour state, no labels — just the
+          // same steps handed to GuidedTour.show(). Compare with the FAB
+          // below, which drives the exact same tour the long way.
+          IconButton(
+            tooltip: 'Quick tour (lite)',
+            icon: const Icon(Icons.flash_on),
+            onPressed: () => GuidedTour.show(context: context, steps: _steps()),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -141,10 +151,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         ],
       ),
+      // The full-control path: hosted in the Stack below, with its own
+      // showTour flag and custom labels. Same tour as the AppBar's lite
+      // button above, wired up the long way — use this when you need to
+      // override the style, localise the chrome, or control exactly where
+      // in the tree the overlay lives.
       floatingActionButton: TourAnchorScope.wrap(
         context,
         HomeAnchor.fab,
         FloatingActionButton(
+          tooltip: 'Full-control tour',
           onPressed: () => setState(() => _showTour = true),
           child: const Icon(Icons.school),
         ),

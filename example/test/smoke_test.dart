@@ -18,4 +18,22 @@ void main() {
 
     expect(find.text('Welcome'), findsOneWidget);
   });
+
+  testWidgets(
+    'the lite AppBar button starts the same tour via GuidedTour.show',
+    (tester) async {
+      await tester.pumpWidget(const DemoApp());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.flash_on));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Welcome'), findsOneWidget);
+      // Default English chrome from GuidedTourLabels.standard — the example
+      // never builds its own labels for this button.
+      expect(find.text('Skip'), findsOneWidget);
+    },
+  );
 }

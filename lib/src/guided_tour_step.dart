@@ -80,7 +80,9 @@ class GuidedTourLabels {
   final String Function(int position, int total) counter;
 
   /// All five are required — the tour has no bundled copy of its own to
-  /// fall back to in any language.
+  /// fall back to in any language. Localise your own app, then pass its
+  /// strings straight through here. For a quick start (or an app that only
+  /// ships English), see [GuidedTourLabels.standard].
   const GuidedTourLabels({
     required this.next,
     required this.back,
@@ -88,4 +90,18 @@ class GuidedTourLabels {
     required this.done,
     required this.counter,
   });
+
+  /// English chrome — "Next"/"Back"/"Skip"/"Done" and a "N/M" counter — so a
+  /// first tour can be wired up without writing a [GuidedTourLabels] by
+  /// hand. [GuidedTour.labels] defaults to this.
+  const GuidedTourLabels.standard()
+    : this(
+        next: 'Next',
+        back: 'Back',
+        skip: 'Skip',
+        done: 'Done',
+        counter: _standardCounter,
+      );
+
+  static String _standardCounter(int position, int total) => '$position/$total';
 }
