@@ -2,14 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'coach_mark_step.dart';
-import 'coach_mark_style.dart';
+import 'guided_tour_step.dart';
+import 'guided_tour_style.dart';
 
 // Split three ways, mirroring the shape of the problem: the tour and its
 // step machine here, the scrim/spotlight painting in one part, the caption
 // card in the other.
-part 'coach_mark_caption.dart';
-part 'coach_mark_painter.dart';
+part 'guided_tour_caption.dart';
+part 'guided_tour_painter.dart';
 
 /// A guided tour drawn over a live screen: a scrim with one widget lit
 /// through it, and a caption explaining that widget.
@@ -23,7 +23,7 @@ part 'coach_mark_painter.dart';
 ///   children: [
 ///     scaffold,
 ///     if (showTour)
-///       CoachMarkTour(
+///       GuidedTour(
 ///         steps: mySteps,
 ///         labels: myLabels,
 ///         onClose: ({required completed}) => setState(() => showTour = false),
@@ -49,20 +49,20 @@ part 'coach_mark_painter.dart';
 /// shows. A step whose target has no [BuildContext] right now is passed over
 /// in the direction of travel, so the tour never points at nothing and never
 /// traps the user on a step they cannot leave. This is also why the step
-/// counter in [CoachMarkLabels] is a builder: the denominator it reports is
+/// counter in [GuidedTourLabels] is a builder: the denominator it reports is
 /// what will actually be shown, not the length of [steps].
 ///
 /// **It is modal.** The scrim absorbs every pointer, the lit hole included,
 /// and the system back gesture leaves the tour rather than the screen
 /// beneath it — a stray tap during a tour should never fall through to
 /// whatever is underneath.
-class CoachMarkTour extends StatefulWidget {
-  /// The route through the screen. See [CoachMarkStep].
-  final List<CoachMarkStep> steps;
+class GuidedTour extends StatefulWidget {
+  /// The route through the screen. See [GuidedTourStep].
+  final List<GuidedTourStep> steps;
 
   /// The tour's own chrome strings — Next/Back/Skip/Done and the counter —
   /// supplied by the caller so the package carries no copy of its own.
-  final CoachMarkLabels labels;
+  final GuidedTourLabels labels;
 
   /// Called once, when the tour leaves the screen. `completed` distinguishes
   /// "read to the end" from "skipped" for the caller's own bookkeeping; both
@@ -70,29 +70,29 @@ class CoachMarkTour extends StatefulWidget {
   final void Function({required bool completed}) onClose;
 
   /// Visual tuning. Leave null (or use a partially-filled
-  /// [CoachMarkTourStyle]) to inherit sensible defaults from the ambient
+  /// [GuidedTourStyle]) to inherit sensible defaults from the ambient
   /// [Theme].
-  final CoachMarkTourStyle style;
+  final GuidedTourStyle style;
 
   /// Overrides whether the platform's reduce-motion preference is honoured.
   /// Left null, this is read from `MediaQuery.disableAnimationsOf`. Mostly
   /// useful for tests, which cannot easily fake that platform signal.
   final bool? reduceMotion;
 
-  const CoachMarkTour({
+  const GuidedTour({
     super.key,
     required this.steps,
     required this.labels,
     required this.onClose,
-    this.style = const CoachMarkTourStyle(),
+    this.style = const GuidedTourStyle(),
     this.reduceMotion,
   });
 
   @override
-  State<CoachMarkTour> createState() => _CoachMarkTourState();
+  State<GuidedTour> createState() => _GuidedTourState();
 }
 
-class _CoachMarkTourState extends State<CoachMarkTour> {
+class _GuidedTourState extends State<GuidedTour> {
   final _rootKey = GlobalKey();
 
   int _index = 0;
@@ -273,9 +273,9 @@ class _CoachMarkTourState extends State<CoachMarkTour> {
   Widget _layers(
     BuildContext context,
     Rect? spot,
-    CoachMarkStep step,
+    GuidedTourStep step,
     bool reduceMotion,
-    CoachMarkResolvedStyle resolved,
+    GuidedTourResolvedStyle resolved,
   ) {
     return Stack(
       fit: StackFit.expand,
@@ -316,7 +316,7 @@ class _CoachMarkTourState extends State<CoachMarkTour> {
     BuildContext context,
     Rect? spot,
     bool reduceMotion,
-    CoachMarkResolvedStyle resolved,
+    GuidedTourResolvedStyle resolved,
   ) {
     final size = MediaQuery.sizeOf(context);
     final safe = MediaQuery.paddingOf(context);
@@ -355,10 +355,10 @@ class _CoachMarkTourState extends State<CoachMarkTour> {
         ),
         // No scroll view around the card: the card bounds itself to the band
         // and scrolls its own explanation, so its controls stay pinned and
-        // reachable. See [_CoachMarkCard].
+        // reachable. See [_GuidedTourCard].
         child: Align(
           alignment: align,
-          child: _CoachMarkCard(
+          child: _GuidedTourCard(
             step: widget.steps[_index],
             labels: widget.labels,
             position: _position,

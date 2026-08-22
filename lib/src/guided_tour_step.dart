@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 /// The shape punched out of the tour's scrim.
-enum CoachMarkShape {
+enum GuidedTourShape {
   /// A rounded rectangle — the default, and correct for anything laid out as
   /// a box: a card, a button, a row, a strip.
   rect,
@@ -18,10 +18,10 @@ enum CoachMarkShape {
 /// legitimate step meaning "this is about the screen, not about one thing on
 /// it" — the scrim then dims everything and the caption centres. A key whose
 /// widget is not currently in the tree is not an error either: the step is
-/// silently passed over (see [CoachMarkTour]), which is what lets the same
+/// silently passed over (see [GuidedTour]), which is what lets the same
 /// step list serve both a fresh, empty screen and a screen full of data.
 @immutable
-class CoachMarkStep {
+class GuidedTourStep {
   /// The widget to spotlight, or null for a step that is about the screen as
   /// a whole rather than one thing on it.
   final GlobalKey? targetKey;
@@ -32,7 +32,7 @@ class CoachMarkStep {
   final String title;
   final String body;
 
-  final CoachMarkShape shape;
+  final GuidedTourShape shape;
 
   /// Breathing room punched around the target, on top of its own padding.
   final double inset;
@@ -43,11 +43,11 @@ class CoachMarkStep {
   /// since that leaves the caption a usable strip underneath it.
   final double alignment;
 
-  const CoachMarkStep({
+  const GuidedTourStep({
     required this.title,
     required this.body,
     this.targetKey,
-    this.shape = CoachMarkShape.rect,
+    this.shape = GuidedTourShape.rect,
     this.inset = 8,
     this.alignment = 0.5,
   });
@@ -61,7 +61,7 @@ class CoachMarkStep {
 /// to be absent are passed over, so the tour counts what it actually shows,
 /// not what was requested.
 @immutable
-class CoachMarkLabels {
+class GuidedTourLabels {
   /// Label for the button that moves to the next step.
   final String next;
 
@@ -81,7 +81,7 @@ class CoachMarkLabels {
 
   /// All five are required — the tour has no bundled copy of its own to
   /// fall back to in any language.
-  const CoachMarkLabels({
+  const GuidedTourLabels({
     required this.next,
     required this.back,
     required this.skip,

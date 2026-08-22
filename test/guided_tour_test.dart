@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:guided_tutor/guided_tutor.dart';
 
-CoachMarkLabels _labels() => CoachMarkLabels(
+GuidedTourLabels _labels() => GuidedTourLabels(
   next: 'Next',
   back: 'Back',
   skip: 'Skip',
@@ -31,13 +31,13 @@ void main() {
           body: Stack(
             children: [
               Center(child: SizedBox(key: targetKey, width: 100, height: 100)),
-              CoachMarkTour(
+              GuidedTour(
                 steps: [
-                  const CoachMarkStep(
+                  const GuidedTourStep(
                     title: 'Welcome',
                     body: 'This is the app.',
                   ),
-                  CoachMarkStep(
+                  GuidedTourStep(
                     targetKey: targetKey,
                     title: 'The box',
                     body: 'Here it is.',
@@ -82,14 +82,14 @@ void main() {
             body: Stack(
               children: [
                 Center(child: SizedBox(key: presentKey, width: 50, height: 50)),
-                CoachMarkTour(
+                GuidedTour(
                   steps: [
-                    CoachMarkStep(
+                    GuidedTourStep(
                       targetKey: absentKey,
                       title: 'Ghost',
                       body: 'Never shown.',
                     ),
-                    CoachMarkStep(
+                    GuidedTourStep(
                       targetKey: presentKey,
                       title: 'Real',
                       body: 'Shown.',
@@ -119,8 +119,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: CoachMarkTour(
-            steps: const [CoachMarkStep(title: 'Only step', body: 'Body.')],
+          body: GuidedTour(
+            steps: const [GuidedTourStep(title: 'Only step', body: 'Body.')],
             labels: _labels(),
             onClose: ({required completed}) => result.add(completed),
             reduceMotion: true,
@@ -140,10 +140,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: CoachMarkTour(
+          body: GuidedTour(
             steps: const [
-              CoachMarkStep(title: 'One', body: 'First.'),
-              CoachMarkStep(title: 'Two', body: 'Second.'),
+              GuidedTourStep(title: 'One', body: 'First.'),
+              GuidedTourStep(title: 'Two', body: 'Second.'),
             ],
             labels: _labels(),
             onClose: ({required completed}) {},

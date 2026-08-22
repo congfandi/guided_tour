@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Every literal colour, size, and duration [CoachMarkTour] draws with, in one
+/// Every literal colour, size, and duration [GuidedTour] draws with, in one
 /// place — so a host app never has to reach into the package's widgets to
 /// restyle it, and never accidentally forks its own copy to do so.
 ///
 /// Every field is optional. Whatever is left null is derived from the
-/// ambient [Theme] at build time (see [CoachMarkTour]), so the tour looks
+/// ambient [Theme] at build time (see [GuidedTour]), so the tour looks
 /// at home in your app with zero configuration, and every value is a
 /// deliberate override rather than a required one.
 @immutable
-class CoachMarkTourStyle {
+class GuidedTourStyle {
   /// Colour the scrim is drawn in, before [scrimOpacity] is applied. Defaults
   /// to black — deliberately not the theme's "ink" text colour, which is
   /// often near-white in dark mode and would flash light for a moment rather
@@ -35,7 +35,7 @@ class CoachMarkTourStyle {
   /// Gap between the outer and inner rule.
   final double ruleGap;
 
-  /// Corner radius of a [CoachMarkShape.rect] hole.
+  /// Corner radius of a [GuidedTourShape.rect] hole.
   final double spotRadius;
 
   /// Background colour of the caption card. Defaults to the theme's card /
@@ -109,7 +109,7 @@ class CoachMarkTourStyle {
   /// Style for the "Skip" link. Defaults to the theme's [TextButton] style.
   final ButtonStyle? skipButtonStyle;
 
-  const CoachMarkTourStyle({
+  const GuidedTourStyle({
     this.scrimColor,
     this.scrimOpacity = 0.82,
     this.ruleColor,
@@ -140,11 +140,11 @@ class CoachMarkTourStyle {
   });
 
   /// Fills in every null field from [context]'s ambient [Theme].
-  CoachMarkResolvedStyle resolve(BuildContext context) {
+  GuidedTourResolvedStyle resolve(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final text = theme.textTheme;
-    return CoachMarkResolvedStyle(
+    return GuidedTourResolvedStyle(
       scrimColor: scrimColor ?? Colors.black,
       scrimOpacity: scrimOpacity,
       ruleColor: ruleColor ?? colors.primary,
@@ -182,11 +182,11 @@ class CoachMarkTourStyle {
   }
 }
 
-/// [CoachMarkTourStyle] with every field resolved to a concrete value — what
+/// [GuidedTourStyle] with every field resolved to a concrete value — what
 /// the tour's widgets actually paint with. Hosts configure
-/// [CoachMarkTourStyle]; the tour calls [CoachMarkTourStyle.resolve] once per
+/// [GuidedTourStyle]; the tour calls [GuidedTourStyle.resolve] once per
 /// build to get one of these. Not normally constructed directly.
-class CoachMarkResolvedStyle {
+class GuidedTourResolvedStyle {
   final Color scrimColor;
   final double scrimOpacity;
   final Color ruleColor;
@@ -215,7 +215,7 @@ class CoachMarkResolvedStyle {
   final ButtonStyle? backButtonStyle;
   final ButtonStyle? skipButtonStyle;
 
-  const CoachMarkResolvedStyle({
+  const GuidedTourResolvedStyle({
     required this.scrimColor,
     required this.scrimOpacity,
     required this.ruleColor,

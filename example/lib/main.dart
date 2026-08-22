@@ -45,26 +45,26 @@ class _HomeScreenState extends State<HomeScreen> {
   // automatically rather than the app needing to special-case it.
   bool _showOptionalCard = true;
 
-  List<CoachMarkStep> _steps() => [
-    const CoachMarkStep(
+  List<GuidedTourStep> _steps() => [
+    const GuidedTourStep(
       title: 'Welcome',
       body:
           "This step has no target — it's about the screen as a "
           'whole, so the whole screen just dims.',
     ),
-    CoachMarkStep(
+    GuidedTourStep(
       targetKey: _anchors[HomeAnchor.header],
       title: 'The header',
       body: 'A plain widget, spotlighted with a rounded-rectangle hole.',
     ),
-    CoachMarkStep(
+    GuidedTourStep(
       targetKey: _anchors[HomeAnchor.optionalCard],
       title: 'An optional card',
       body:
           "Turn its switch off and this step vanishes on its own — "
           "there's nothing here for the tour to skip past manually.",
     ),
-    CoachMarkStep(
+    GuidedTourStep(
       targetKey: _anchors[HomeAnchor.farListItem],
       title: 'Scrolled into view',
       body:
@@ -73,15 +73,15 @@ class _HomeScreenState extends State<HomeScreen> {
           'window to see the scroll happen.',
       alignment: 0.3,
     ),
-    CoachMarkStep(
+    GuidedTourStep(
       targetKey: _anchors[HomeAnchor.fab],
       title: 'A circular spotlight',
       body:
           'Round targets get a round hole, sized to their longest '
           'side, instead of a rectangle with empty corners lit up.',
-      shape: CoachMarkShape.circle,
+      shape: GuidedTourShape.circle,
     ),
-    const CoachMarkStep(
+    const GuidedTourStep(
       title: "That's it",
       body:
           'Skip is always on screen, on every step — a tour nobody '
@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'Scroll down, then tap "Show tour" to see the coach marks walk '
+            'Scroll down, then tap "Show tour" to see the guided tours walk '
             'through this screen, including scrolling to a target that '
             "starts off-screen.",
           ),
@@ -157,9 +157,9 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           scaffold,
           if (_showTour)
-            CoachMarkTour(
+            GuidedTour(
               steps: _steps(),
-              labels: CoachMarkLabels(
+              labels: GuidedTourLabels(
                 next: 'Next',
                 back: 'Back',
                 skip: 'Skip',

@@ -1,9 +1,9 @@
 # guided_tutor
 
-A hand-rolled, dependency-free guided tour / coach-mark overlay for Flutter:
-a scrim with one widget spotlighted through it and a caption explaining it,
-stepping through your screen — including scrolling to targets that start
-off-screen — one step at a time.
+A hand-rolled, dependency-free guided tour overlay for Flutter: a scrim with
+one widget spotlighted through it and a caption explaining it, stepping
+through your screen — including scrolling to targets that start off-screen —
+one step at a time.
 
 No state-management dependency, no bundled localisation: you own the copy,
 the step list, and whatever you do with "has this been seen" — the package
@@ -43,19 +43,19 @@ Stack(
   children: [
     scaffold,
     if (showTour)
-      CoachMarkTour(
+      GuidedTour(
         steps: [
-          const CoachMarkStep(
+          const GuidedTourStep(
             title: 'Welcome',
             body: 'A step with no target dims the whole screen.',
           ),
-          CoachMarkStep(
+          GuidedTourStep(
             targetKey: _headerKey,
             title: 'The header',
             body: 'A step with a target spotlights it.',
           ),
         ],
-        labels: CoachMarkLabels(
+        labels: GuidedTourLabels(
           next: 'Next',
           back: 'Back',
           skip: 'Skip',
@@ -107,28 +107,28 @@ attached to more than one element at once.
 
 ### Styling
 
-Every colour, size, and duration is read from `CoachMarkTourStyle`, whose
+Every colour, size, and duration is read from `GuidedTourStyle`, whose
 fields are all optional — leave them all unset and the tour reads its
 colours and text styles from the ambient `Theme`:
 
 ```dart
-CoachMarkTour(
+GuidedTour(
   steps: steps,
   labels: labels,
   onClose: onClose,
-  style: const CoachMarkTourStyle(
+  style: const GuidedTourStyle(
     ruleColor: Colors.amber,
     cardMaxWidth: 360,
   ),
 )
 ```
 
-See the doc comments on `CoachMarkTourStyle` for the full list.
+See the doc comments on `GuidedTourStyle` for the full list.
 
 ### Circular targets
 
 A rectangular hole around a circular widget (a FAB, an avatar, a ring) lights
-up its empty corners for no reason. Set `shape: CoachMarkShape.circle` on
+up its empty corners for no reason. Set `shape: GuidedTourShape.circle` on
 that step and the hole is a circle sized to the target's longest side
 instead.
 
@@ -143,8 +143,8 @@ absent, and a circular spotlight.
 - No persistence. "Has this user seen the tour" is your app's concern, not
   this widget's.
 - No bundled copy or localisation. Every string is handed in through
-  `CoachMarkStep`/`CoachMarkLabels`, already in whatever language you chose.
-- No animation/state-management dependency. `CoachMarkTour` is a plain
+  `GuidedTourStep`/`GuidedTourLabels`, already in whatever language you chose.
+- No animation/state-management dependency. `GuidedTour` is a plain
   `StatefulWidget`; wire it up to Riverpod, Bloc, `setState`, or nothing at
   all.
 

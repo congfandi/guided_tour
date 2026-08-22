@@ -1,4 +1,4 @@
-part of 'coach_mark_tour.dart';
+part of 'guided_tour.dart';
 
 /// The scrim with a hole in it, plus the double rule traced around the hole.
 ///
@@ -11,8 +11,8 @@ part of 'coach_mark_tour.dart';
 /// step that introduces the screen as a whole rather than one widget on it.
 class _SpotlightPainter extends CustomPainter {
   final Rect? spot;
-  final CoachMarkShape shape;
-  final CoachMarkResolvedStyle style;
+  final GuidedTourShape shape;
+  final GuidedTourResolvedStyle style;
 
   const _SpotlightPainter({
     required this.spot,
@@ -26,14 +26,14 @@ class _SpotlightPainter extends CustomPainter {
   Path? _hole(Rect? r) {
     if (r == null) return null;
     return switch (shape) {
-      CoachMarkShape.circle =>
+      GuidedTourShape.circle =>
         Path()..addOval(
           Rect.fromCircle(
             center: r.center,
             radius: math.max(r.width, r.height) / 2,
           ),
         ),
-      CoachMarkShape.rect =>
+      GuidedTourShape.rect =>
         Path()..addRRect(
           RRect.fromRectAndRadius(r, Radius.circular(style.spotRadius)),
         ),
@@ -82,7 +82,7 @@ class _SpotlightPainter extends CustomPainter {
       old.spot != spot || old.shape != shape || old.style != style;
 
   /// The whole overlay absorbs pointers, the lit hole included — see the
-  /// modality note on [CoachMarkTour]. Left explicit so a later change to
+  /// modality note on [GuidedTour]. Left explicit so a later change to
   /// make the hole tappable is a deliberate decision rather than a default.
   @override
   bool hitTest(Offset position) => true;

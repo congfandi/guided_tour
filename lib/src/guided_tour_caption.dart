@@ -1,4 +1,4 @@
-part of 'coach_mark_tour.dart';
+part of 'guided_tour.dart';
 
 /// The caption card: step counter, a skip out, the explanation, and the two
 /// controls.
@@ -11,17 +11,17 @@ part of 'coach_mark_tour.dart';
 /// user thinks to scroll a tooltip, and it is then reachable only by tapping
 /// the scrim. A tutorial you have to work out how to leave is worse than no
 /// tutorial.
-class _CoachMarkCard extends StatelessWidget {
-  final CoachMarkStep step;
-  final CoachMarkLabels labels;
+class _GuidedTourCard extends StatelessWidget {
+  final GuidedTourStep step;
+  final GuidedTourLabels labels;
   final (int, int) position;
   final VoidCallback onNext;
   final VoidCallback? onBack;
   final VoidCallback onSkip;
   final bool isLast;
-  final CoachMarkResolvedStyle style;
+  final GuidedTourResolvedStyle style;
 
-  const _CoachMarkCard({
+  const _GuidedTourCard({
     required this.step,
     required this.labels,
     required this.position,
