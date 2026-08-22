@@ -4,8 +4,8 @@ description: >-
   widget at a time with a caption explaining it.
 version: 0.1.0
 homepage: https://congfandi.com
-repository: https://github.com/congfandi/guided_tutor
-issue_tracker: https://github.com/congfandi/guided_tutor/issues
+repository: https://github.com/congfandi/guided_tour
+issue_tracker: https://github.com/congfandi/guided_tour/issues
 
 environment:
   sdk: ^3.13.0
