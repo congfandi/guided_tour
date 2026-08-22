@@ -1,0 +1,78 @@
+import 'package:flutter/widgets.dart';
+
+/// The shape punched out of the tour's scrim.
+enum CoachMarkShape {
+  /// A rounded rectangle — the default, and correct for anything laid out as
+  /// a box: a card, a button, a row, a strip.
+  rect,
+
+  /// A circle sized to the target's longest side. Use this for a target whose
+  /// corners are empty space that a rectangular hole would light up for no
+  /// reason (a ring, an avatar, a fab).
+  circle,
+}
+
+/// One stop on a guided tour: a widget to light up and what to say about it.
+///
+/// [targetKey] is the key of the widget being explained; a **null** key is a
+/// legitimate step meaning "this is about the screen, not about one thing on
+/// it" — the scrim then dims everything and the caption centres. A key whose
+/// widget is not currently in the tree is not an error either: the step is
+/// silently passed over (see [CoachMarkTour]), which is what lets the same
+/// step list serve both a fresh, empty screen and a screen full of data.
+@immutable
+class CoachMarkStep {
+  /// The widget to spotlight, or null for a step that is about the screen as
+  /// a whole rather than one thing on it.
+  final GlobalKey? targetKey;
+
+  /// Both are shown as-is — the tour formats nothing, so pass in whatever is
+  /// already localised/styled text your app uses to describe this widget
+  /// elsewhere, and the tour can never drift out of step with it.
+  final String title;
+  final String body;
+
+  final CoachMarkShape shape;
+
+  /// Breathing room punched around the target, on top of its own padding.
+  final double inset;
+
+  /// Where the target is parked in the viewport when the tour scrolls to it,
+  /// as [Scrollable.ensureVisible]'s alignment: 0 = top, 0.5 = centred, 1 =
+  /// bottom. Centred suits most targets; a tall one reads better parked high,
+  /// since that leaves the caption a usable strip underneath it.
+  final double alignment;
+
+  const CoachMarkStep({
+    required this.title,
+    required this.body,
+    this.targetKey,
+    this.shape = CoachMarkShape.rect,
+    this.inset = 8,
+    this.alignment = 0.5,
+  });
+}
+
+/// The strings the tour's own chrome needs, supplied by the caller so the
+/// package carries no baked-in copy or locale of its own.
+///
+/// [counter] is a builder rather than a plain "step X of Y" string because the
+/// *position* it reports is not a step's index: steps whose target turns out
+/// to be absent are passed over, so the tour counts what it actually shows,
+/// not what was requested.
+@immutable
+class CoachMarkLabels {
+  final String next;
+  final String back;
+  final String skip;
+  final String done;
+  final String Function(int position, int total) counter;
+
+  const CoachMarkLabels({
+    required this.next,
+    required this.back,
+    required this.skip,
+    required this.done,
+    required this.counter,
+  });
+}
