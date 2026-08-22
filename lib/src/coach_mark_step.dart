@@ -62,12 +62,25 @@ class CoachMarkStep {
 /// not what was requested.
 @immutable
 class CoachMarkLabels {
+  /// Label for the button that moves to the next step.
   final String next;
+
+  /// Label for the button that moves to the previous step. Never shown on
+  /// the first step — the tour omits the button entirely there rather than
+  /// disabling it.
   final String back;
+
+  /// Label for the link that closes the tour early. Shown on every step.
   final String skip;
+
+  /// Label for the button on the final step, in place of [next].
   final String done;
+
+  /// Builds the "N of M" counter text shown alongside [skip].
   final String Function(int position, int total) counter;
 
+  /// All five are required — the tour has no bundled copy of its own to
+  /// fall back to in any language.
   const CoachMarkLabels({
     required this.next,
     required this.back,

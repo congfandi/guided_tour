@@ -64,7 +64,7 @@ class CoachMarkTour extends StatefulWidget {
   /// supplied by the caller so the package carries no copy of its own.
   final CoachMarkLabels labels;
 
-  /// Called once, when the tour leaves the screen. [completed] distinguishes
+  /// Called once, when the tour leaves the screen. `completed` distinguishes
   /// "read to the end" from "skipped" for the caller's own bookkeeping; both
   /// mean the tour is over and this widget should be removed from the tree.
   final void Function({required bool completed}) onClose;
